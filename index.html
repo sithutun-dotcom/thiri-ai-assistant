@@ -168,29 +168,64 @@
   သီရိပုံနှိပ်တိုက် | Thiri Print Shop
 </footer>
 
+
 <script>
-  function sendMessage() {
+  async function sendMessage() {
     const input = document.getElementById("userInput");
     const body = document.getElementById("chatBody");
-    const message = input.value.trim();
+    const button = document.querySelector(".chat-input button");
 
+    const message = input.value.trim();
     if (!message) return;
 
+    // Customer စာကို ပြမယ်
     const userMessage = document.createElement("div");
     userMessage.className = "message user";
     userMessage.textContent = message;
     body.appendChild(userMessage);
 
+    input.value = "";
+    input.disabled = true;
+    button.disabled = true;
+
+    // AI စာပြန်နေကြောင်း ပြမယ်
     const reply = document.createElement("div");
     reply.className = "message bot";
-    reply.textContent =
-      "သင့်မေးမြန်းချက်ကို လက်ခံရရှိပါပြီ။ AI စနစ်နှင့် ချိတ်ဆက်ခြင်းကို နောက်အဆင့်တွင် ဆောင်ရွက်ပါမည်။";
+    reply.textContent = "ခဏစောင့်ပေးပါနော်... 😊";
     body.appendChild(reply);
-
-    input.value = "";
     body.scrollTop = body.scrollHeight;
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "AI ချိတ်ဆက်မှု မအောင်မြင်ပါ။");
+      }
+
+      reply.textContent = data.reply || "AI ထံမှ အဖြေမရရှိပါ။";
+
+    } catch (error) {
+      console.error("Chat error:", error);
+      reply.textContent =
+        "တောင်းပန်ပါတယ်။ AI စနစ် ချိတ်ဆက်ရာမှာ အဆင်မပြေပါ။ ခဏနေမှ ပြန်စမ်းကြည့်ပါ။";
+
+    } finally {
+      input.disabled = false;
+      button.disabled = false;
+      input.focus();
+      body.scrollTop = body.scrollHeight;
+    }
   }
 </script>
+
 
 </body>
 </html>
