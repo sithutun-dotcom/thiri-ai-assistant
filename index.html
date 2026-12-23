@@ -170,6 +170,9 @@
 
 
 <script>
+  // Keep successful messages in memory while this chat page stays open.
+  const chatHistory = [];
+
   async function sendMessage() {
     const input = document.getElementById("userInput");
     const body = document.getElementById("chatBody");
@@ -201,7 +204,7 @@
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ message })
+        body: JSON.stringify({ message, history: chatHistory })
       });
 
       const data = await response.json();
@@ -211,6 +214,17 @@
       }
 
       reply.textContent = data.reply || "AI ထံမှ အဖြေမရရှိပါ။";
+
+      // Save this successful exchange for the next customer message.
+      chatHistory.push(
+        { role: "user", text: message },
+        { role: "model", text: reply.textContent }
+      );
+
+      // Keep browser memory small.
+      if (chatHistory.length > 12) {
+        chatHistory.splice(0, chatHistory.length - 12);
+      }
 
     } catch (error) {
       console.error("Chat error:", error);
