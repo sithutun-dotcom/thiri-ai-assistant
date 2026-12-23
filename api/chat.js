@@ -122,7 +122,16 @@ module.exports = async (req, res) => {
       });
     }
 
-    return res.status(200).json({ reply });
+    // Remove accidental CJK/Japanese/Korean characters before replying to customers.
+    const customerReply = reply
+      .replace(/[\u1100-\u11FF\u3040-\u30FF\u3130-\u318F\u3400-\u4DBF\u4E00-\u9FFF\uA960-\uA97F\uAC00-\uD7AF\uF900-\uFAFF\uFF00-\uFFEF\u{20000}-\u{2FA1F}]/gu, "")
+      .replace(/[（(]\s*[）)]/g, "")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+
+    return res.status(200).json({
+      reply: customerReply || "တောင်းပန်ပါတယ်ရှင်။ မေးခွန်းကို နောက်တစ်ကြိမ် ပြန်မေးပေးပါရှင်။"
+    });
 
   } catch (error) {
     console.error("Server error:", error);
