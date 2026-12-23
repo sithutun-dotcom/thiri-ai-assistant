@@ -14,17 +14,33 @@ module.exports = async (req, res) => {
     });
   }
 
-  const { message } = req.body || {};
+  const { message, history = [] } = req.body || {};
 
   if (
     typeof message !== "string" ||
     !message.trim() ||
-    message.length > 4000
+    message.length > 4000 ||
+    !Array.isArray(history)
   ) {
     return res.status(400).json({
       error: "မေးခွန်းကို စစ်ဆေးပေးပါ။"
     });
   }
+
+  // Keep only the latest 12 valid conversation messages.
+  const safeHistory = history
+    .filter(item =>
+      item &&
+      (item.role === "user" || item.role === "model") &&
+      typeof item.text === "string" &&
+      item.text.trim() &&
+      item.text.length <= 4000
+    )
+    .slice(-12)
+    .map(item => ({
+      role: item.role,
+      parts: [{ text: item.text.trim() }]
+    }));
 
   const systemPrompt = `
 သင်သည် သီရိပုံနှိပ်တိုက်၏ AI အကူဝန်ထမ်းဖြစ်သည်။
@@ -39,6 +55,9 @@ module.exports = async (req, res) => {
 
 သင့်တာဝန်များ -
 - Customer ကို မြန်မာဘာသာဖြင့် သဘာဝကျကျ ယဉ်ကျေးစွာ ပြောဆိုပါ။
+- ယခင်စကားပြောမှတ်တမ်း (conversation history) ကို အမြဲဖတ်ပြီး အဆက်အစပ်မပြတ် ဆက်လက်ဖြေပါ။
+- Customer က အရင်ပြောပြီးသား ပုံနှိပ်ပစ္စည်းအမျိုးအစား၊ အရွယ်အစား၊ အရေအတွက်နှင့် အခြားအချက်အလက်များကို မမေ့ပါနှင့်၊ ထပ်မမေးပါနှင့်။
+- Customer က အချက်တစ်ခုကို ဖြေပြီးပါက မူလအလုပ်အကြောင်းအရာကို ဆက်လက်ထိန်းသိမ်းပြီး နောက်ထပ်လိုအပ်သော အချက်တစ်ခုကိုသာ မေးပါ။
 - ဘာပုံနှိပ်ချင်သည်ကို နားလည်အောင် မေးမြန်းပါ။
 - လိုအပ်သော အချက်အလက်များကို တစ်ကြိမ်လျှင် တစ်ခုစီ မေးပါ။
 - စက္ကူအမျိုးအစား၊ အရွယ်အစား၊ အရေအတွက်၊ အရောင်၊ ချုပ်လုပ်ပုံတို့ကို လိုအပ်သလို စုံစမ်းပါ။
@@ -65,6 +84,7 @@ module.exports = async (req, res) => {
             parts: [{ text: systemPrompt }]
           },
           contents: [
+            ...safeHistory,
             {
               role: "user",
               parts: [{ text: message.trim() }]
