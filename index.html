@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>သီရိပုံနှိပ်တိုက် | Thiri Print Shop</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, "Noto Sans Myanmar", sans-serif;
+      background: #f5f7fb;
+      color: #25334a;
+    }
+    header {
+      background: #142d50;
+      color: white;
+      padding: 22px 7%;
+    }
+    header h1 { margin: 0; font-size: 25px; }
+    header p { margin: 8px 0 0; color: #d7e4f5; }
+    .hero {
+      padding: 65px 7%;
+      background: linear-gradient(135deg, #142d50, #28649b);
+      color: white;
+    }
+    .hero h2 { font-size: 32px; margin: 0 0 15px; }
+    .hero p { line-height: 1.9; max-width: 650px; }
+    .section { padding: 35px 7%; }
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+    .service {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 3px 15px #0000000c;
+    }
+    .service h3 { color: #174b7a; }
+    .chat {
+      position: fixed;
+      right: 22px;
+      bottom: 20px;
+      width: min(360px, calc(100vw - 32px));
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 30px #0003;
+      overflow: hidden;
+    }
+    .chat-header {
+      background: #142d50;
+      color: white;
+      padding: 15px;
+      font-weight: bold;
+    }
+    .chat-body {
+      height: 260px;
+      padding: 15px;
+      overflow-y: auto;
+      background: #f7f9fc;
+    }
+    .message {
+      padding: 11px 13px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      max-width: 90%;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .bot { background: #e7eef8; }
+    .user {
+      background: #d7f4df;
+      margin-left: auto;
+    }
+    .chat-input {
+      display: flex;
+      padding: 10px;
+      gap: 7px;
+      border-top: 1px solid #eee;
+    }
+    .chat-input input {
+      flex: 1;
+      min-width: 0;
+      padding: 11px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      outline: none;
+    }
+    .chat-input button {
+      border: 0;
+      background: #1765a5;
+      color: white;
+      padding: 0 15px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    footer {
+      padding: 25px 7%;
+      background: #142d50;
+      color: white;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>သီရိပုံနှိပ်တိုက်</h1>
+  <p>Thiri Print Shop</p>
+</header>
+
+<section class="hero">
+  <h2>သင့်စိတ်ကူးများကို ပုံနှိပ်ဖန်တီးပေးမည်</h2>
+  <p>
+    စာအုပ်၊ ဘောင်ချာ၊ ပြေစာ၊ လက်ကမ်းစာစောင်နှင့်
+    အခြားပုံနှိပ်လုပ်ငန်းများအတွက် မေးမြန်းစုံစမ်းနိုင်ပါသည်။
+    သင့်လိုအပ်ချက်များကို ကျွန်ုပ်တို့၏ AI အကူဝန်ထမ်းထံ
+    စတင်မေးမြန်းနိုင်ပါပြီ။
+  </p>
+</section>
+
+<section class="section">
+  <h2>ကျွန်ုပ်တို့၏ ပုံနှိပ်ဝန်ဆောင်မှုများ</h2>
+  <div class="services">
+    <div class="service">
+      <h3>Offset Printing</h3>
+      <p>အရေအတွက်များသော ပုံနှိပ်လုပ်ငန်းများ</p>
+    </div>
+    <div class="service">
+      <h3>Digital Printing</h3>
+      <p>အရေအတွက်နည်းသော အမြန်ပုံနှိပ်လုပ်ငန်းများ</p>
+    </div>
+    <div class="service">
+      <h3>Book Printing</h3>
+      <p>စာအုပ်နှင့် မှတ်စုစာအုပ် ပုံနှိပ်ခြင်း</p>
+    </div>
+    <div class="service">
+      <h3>Commercial Printing</h3>
+      <p>ဘောင်ချာ၊ ပြေစာနှင့် လုပ်ငန်းသုံးပုံနှိပ်ပစ္စည်းများ</p>
+    </div>
+  </div>
+</section>
+
+<div class="chat">
+  <div class="chat-header">🤖 သီရိ AI အကူဝန်ထမ်း</div>
+  <div class="chat-body" id="chatBody">
+    <div class="message bot">
+      မင်္ဂလာပါ။ သီရိပုံနှိပ်တိုက်မှ ကြိုဆိုပါတယ်။ 😊
+      ဘာပုံနှိပ်ချင်ပါသလဲ။ သင့်လိုအပ်ချက်ကို ပြောပြနိုင်ပါတယ်။
+    </div>
+    <div class="message bot">
+      ဥပမာ - ဘောင်ချာစာအုပ်၊ ပြေစာ၊ စာအုပ်၊
+      လက်ကမ်းစာစောင် စသည်ဖြင့် မေးမြန်းနိုင်ပါတယ်။
+    </div>
+  </div>
+  <div class="chat-input">
+    <input id="userInput" type="text"
+      placeholder="မေးမြန်းလိုသည်ကို ရိုက်ပါ..."
+      onkeydown="if(event.key==='Enter') sendMessage()">
+    <button onclick="sendMessage()">ပို့မည်</button>
+  </div>
+</div>
+
+<footer>
+  သီရိပုံနှိပ်တိုက် | Thiri Print Shop
+</footer>
+
+<script>
+  function sendMessage() {
+    const input = document.getElementById("userInput");
+    const body = document.getElementById("chatBody");
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    const userMessage = document.createElement("div");
+    userMessage.className = "message user";
+    userMessage.textContent = message;
+    body.appendChild(userMessage);
+
+    const reply = document.createElement("div");
+    reply.className = "message bot";
+    reply.textContent =
+      "သင့်မေးမြန်းချက်ကို လက်ခံရရှိပါပြီ။ AI စနစ်နှင့် ချိတ်ဆက်ခြင်းကို နောက်အဆင့်တွင် ဆောင်ရွက်ပါမည်။";
+    body.appendChild(reply);
+
+    input.value = "";
+    body.scrollTop = body.scrollHeight;
+  }
+</script>
+
+</body>
+</html>
